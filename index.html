@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krasty Krabs — Full Menu Experience</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Rubik', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0d1e1f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Мобильный контейнер */
+    .mobile-frame {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      border-radius: 40px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      background-color: #FFF8E7;
+    }
+
+    .mobile-frame::-webkit-scrollbar {
+      width: 0px;
+    }
+
+    /* =========================================================
+       🦀 ЭКРАН 1: HERO (ТЁМНО-БИРЮЗОВЫЙ)
+       ========================================================= */
+    .hero-screen {
+      min-height: 844px;
+      background-color: #17383a;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+      background-size: 8px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 20px 30px 20px;
+      position: relative;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .logo .krasty { color: #E53935; display: block; }
+    .logo .krabs { color: #FFD54F; display: block; }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      background-color: #FFF8E7;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      color: #17383a;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .hero-text {
+      margin-top: 15px;
+      z-index: 10;
+    }
+
+    .title {
+      color: #FFF8E7;
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      text-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+    }
+
+    .subtitle {
+      color: #b2cecf;
+      font-size: 14px;
+      line-height: 1.4;
+      max-width: 280px;
+      margin-bottom: 22px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: #E53935;
+      color: #FFF8E7;
+      font-weight: 900;
+      font-size: 16px;
+      text-decoration: none;
+      padding: 16px 28px;
+      text-transform: uppercase;
+      box-shadow: 4px 4px 0px #102627;
+      border-radius: 6px;
+      transform: rotate(-1.5deg);
+      transition: all 0.2s ease;
+    }
+
+    .cta-btn:active {
+      transform: rotate(0deg) scale(0.98);
+    }
+
+    .tags {
+      margin-top: 10px;
+      color: #7a9e9f;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 360px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bg-circle {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background-color: #FFF8E7;
+      border-radius: 50%;
+      bottom: 20px;
+    }
+
+    .burger-img {
+      position: absolute;
+      width: 250px;
+      z-index: 3;
+      bottom: 35px;
+      filter: drop-shadow(0 15px 15px rgba(0,0,0,0.4));
+      transform: rotate(2deg);
+    }
+
+    .krabs-img {
+      position: absolute;
+      width: 80px;
+      left: 10px;
+      bottom: 50px;
+      z-index: 4;
+    }
+
+    .sticker {
+      position: absolute;
+      right: 15px;
+      bottom: 45px;
+      background-color: #FFD54F;
+      color: #17383a;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 2px solid #17383a;
+      transform: rotate(8deg);
+      z-index: 5;
+      box-shadow: 2px 3px 0px rgba(0,0,0,0.3);
+    }
+
+    .sparkle-1 { position: absolute; top: 40px; right: 35px; color: #FFD54F; font-size: 24px; }
+    .sparkle-2 { position: absolute; bottom: 120px; left: 35px; color: #FFD54F; font-size: 18px; }
+
+    /* =========================================================
+       🦀 ЭКРАН 2: МЕНЮ (СВЕТЛО-КРЕМОВЫЙ)
+       ========================================================= */
+    .menu-screen {
+      background-color: #FFF8E7;
+      padding: 35px 20px 40px 20px;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .sub-title {
+      color: #E53935;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .main-menu-title {
+      color: #17383a;
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    /* Сетка категорий 2x3 */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .category-card {
+      background-color: #FFFFFF;
+      border: 2px solid #17383a;
+      border-radius: 16px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 3px 3px 0px #17383a;
+      transition: transform 0.1s ease;
+      cursor: pointer;
+    }
+
+    .category-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #17383a;
+    }
+
+    .category-card:nth-child(even) { transform: rotate(1deg); }
+    .category-card:nth-child(odd) { transform: rotate(-1deg); }
+
+    .category-icon { font-size: 28px; margin-bottom: 6px; }
+    .category-name { color: #17383a; font-weight: 900; font-size: 13px; text-transform: uppercase; }
+
+    /* Заголовки разделов */
+    .section-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #17383a;
+      margin-top: 30px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 3px solid #17383a;
+      padding-bottom: 6px;
+    }
+
+    .sub-section-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #E53935;
+      margin-top: 15px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Список карточек */
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .product-card {
+      background-color: #FFFFFF;
+      border: 2px solid #17383a;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 4px 4px 0px #17383a;
+    }
+
+    .product-info { flex: 1; }
+
+    .product-title {
+      font-weight: 900;
+      font-size: 14px;
+      color: #17383a;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 11px;
+      color: #5d7071;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-weight: 900;
+      font-size: 15px;
+      color: #E53935;
+    }
+
+    .order-btn {
+      background-color: #25D366;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 10px;
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #17383a;
+      box-shadow: 2px 2px 0px #17383a;
+      text-transform: uppercase;
+    }
+
+    .order-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #17383a;
+    }
+
+    /* Сетка добавок */
+    .toppings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .topping-item {
+      background: #FFFFFF;
+      border: 1.5px solid #17383a;
+      padding: 10px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 2px 2px 0px #17383a;
+      font-size: 12px;
+      font-weight: 900;
+      color: #17383a;
+    }
+
+    .topping-price { color: #E53935; }
+
+    /* =========================================================
+       🦀 СЕКЦИЯ: ГДЕ НАС НАЙТИ (КОНТАКТЫ)
+       ========================================================= */
+    .contacts-card {
+      background-color: #FFFFFF;
+      border: 3px solid #17383a;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 40px;
+      box-shadow: 5px 5px 0px #17383a;
+    }
+
+    .contacts-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .contacts-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contacts-icon {
+      font-size: 20px;
+      background-color: #FFF8E7;
+      border: 2px solid #17383a;
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .contacts-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contacts-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: #7a9e9f;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contacts-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: #17383a;
+      line-height: 1.3;
+    }
+
+    .contacts-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #17383a;
+      font-weight: 900;
+      font-size: 13px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0px #17383a;
+      transition: all 0.1s ease;
+    }
+
+    .contact-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #17383a;
+    }
+
+    .btn-2gis {
+      background-color: #8BC34A;
+      color: #17383a;
+    }
+
+    .btn-insta {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #FFFFFF;
+    }
+
+    .btn-wa {
+      background-color: #25D366;
+      color: #FFFFFF;
+    }
+
+    .footer-copy {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #7a9e9f;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-frame">
+    
+    <!-- 🦀 HERO EKRAN -->
+    <section class="hero-screen">
+      <div class="header">
+        <div class="logo">
+          <span class="krasty">KRASTY</span>
+          <span class="krabs">KRABS</span>
+        </div>
+        <a href="#menu" class="menu-btn" style="text-decoration: none;">☰</a>
+      </div>
+
+      <div class="hero-text">
+        <h1 class="title">ЗАХОТЕЛОСЬ?<br>ЗНАЧИТ, ПОРА 🦀</h1>
+        <p class="subtitle">Бургеры, донеры, панкейки и всё самое вкусное в одном месте.</p>
+        
+        <a href="#menu" class="cta-btn">СМОТРЕТЬ МЕНЮ →</a>
+        <div class="tags">fast food • pancakes • drinks</div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="sparkle-1">✨</div>
+        <div class="sparkle-2">✦</div>
+        <div class="bg-circle"></div>
+        <img class="krabs-img" src="f8ba865409be5340eae26f6028f87a56 (фон удален).png"Mr. Krabs">
+        <img class="burger-img" src="https://pngimg.com/uploads/burger_sandwich/burger_sandwich_PNG4135.png" alt="Krabby Patty">
+        <div class="sticker">KRAB IT 🦀</div>
+      </div>
+    </section>
+
+    <!-- 🦀 EKRAN 2: МЕНЮ -->
+    <section class="menu-screen" id="menu">
+      
+      <div class="menu-header">
+        <div class="sub-title">ЧТО БУДЕМ КРАБИТЬ? 🦀</div>
+        <h2 class="main-menu-title">MENU</h2>
+      </div>
+
+      <!-- КАТЕГОРИИ -->
+      <div class="categories-grid">
+        <a href="#burgers" class="category-card">
+          <span class="category-icon">🍔</span>
+          <span class="category-name">БУРГЕРЫ</span>
+        </a>
+        <a href="#krastydog" class="category-card">
+          <span class="category-icon">🌭</span>
+          <span class="category-name">КРАСТИ ДОГ</span>
+        </a>
+        <a href="#doners" class="category-card">
+          <span class="category-icon">🌯</span>
+          <span class="category-name">ДОНЕРЫ</span>
+        </a>
+        <a href="#snacks" class="category-card">
+          <span class="category-icon">🍗</span>
+          <span class="category-name">ЗАКУСКИ</span>
+        </a>
+        <a href="#pancakes" class="category-card">
+          <span class="category-icon">🥞</span>
+          <span class="category-name">ПАНКЕЙКИ</span>
+        </a>
+        <a href="#drinks" class="category-card">
+          <span class="category-icon">🥤</span>
+          <span class="category-name">НАПИТКИ</span>
+        </a>
+      </div>
+
+      <!-- БУРГЕРЫ -->
+      <div id="burgers">
+        <div class="section-title">🍔 БУРГЕРЫ</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Крабсбургер Фирменный</div>
+              <div class="product-desc">Отбивная бонфиле, булочка бриошь, овощи, соус</div>
+              <div class="product-bottom">
+                <div class="product-price">1 890 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Крабсбургер%20Фирменный" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Крабсбургер Куриный</div>
+              <div class="product-desc">Криспи курочка, булочка бриошь, овощи, соус</div>
+              <div class="product-bottom">
+                <div class="product-price">1 390 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Крабсбургер%20Куриный" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Крабсбургер Говяжий</div>
+              <div class="product-desc">Говяжья котлета, булочка бриошь, овощи, соус</div>
+              <div class="product-bottom">
+                <div class="product-price">1 690 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Крабсбургер%20Говяжий" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- КРАСТИ ДОГ -->
+      <div id="krastydog">
+        <div class="section-title">🌭 КРАСТИ ДОГ</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Красти Дог</div>
+              <div class="product-desc">Булочка с кунжутом, сосиска, огурчики, жареный лук</div>
+              <div class="product-bottom">
+                <div class="product-price">1 490 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Красти%20Дог" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Красти Дог Фирменный</div>
+              <div class="product-desc">Булочка с кунжутом, сосиска, кукуруза, сыр, жареный лук</div>
+              <div class="product-bottom">
+                <div class="product-price">1 690 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Красти%20Дог%20Фирменный" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Панини с курочкой</div>
+              <div class="product-desc">Булочка бриошь, курочка на гриле, овощи, соус</div>
+              <div class="product-bottom">
+                <div class="product-price">1 390 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Панини%20с%20курочкой" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ДОНЕРЫ -->
+      <div id="doners">
+        <div class="section-title">🌯 ДОНЕРЫ</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Спанчролл Чикен</div>
+              <div class="product-bottom">
+                <div class="product-price">1 690 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Спанчролл%20Чикен" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Спанчролл Beef</div>
+              <div class="product-bottom">
+                <div class="product-price">1 890 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Спанчролл%20Beef" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Спанчролл Ассорти</div>
+              <div class="product-bottom">
+                <div class="product-price">1 890 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Спанчролл%20Ассорти" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЗАКУСКИ -->
+      <div id="snacks">
+        <div class="section-title">🍗 ЗАКУСКИ</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Чикен Крабс</div>
+              <div class="product-desc">Крылья в хрустящей панировке (3 / 5 / 8 шт)</div>
+              <div class="product-bottom">
+                <div class="product-price">от 990 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Чикен%20Крабс" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Чикен Крабс (Sweet Chili)</div>
+              <div class="product-desc">Крылья в сладком соусе чили (3 / 5 / 8 шт)</div>
+              <div class="product-bottom">
+                <div class="product-price">от 1 290 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Чикен%20Крабс%20Sweet%20Chili" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Сенди Стрипс</div>
+              <div class="product-desc">Куриные наггетсы</div>
+              <div class="product-bottom">
+                <div class="product-price">990 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Сенди%20Стрипс" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Спанч Фри</div>
+              <div class="product-bottom">
+                <div class="product-price">890 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Спанч%20Фри" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ДОБАВКИ -->
+        <div class="sub-section-title">🧀 ДОБАВКИ И СОУСЫ</div>
+        <div class="toppings-grid">
+          <div class="topping-item"><span>Сыр</span><span class="topping-price">200 ₸</span></div>
+          <div class="topping-item"><span>Перчики</span><span class="topping-price">200 ₸</span></div>
+          <div class="topping-item"><span>Пикули</span><span class="topping-price">150 ₸</span></div>
+          <div class="topping-item"><span>Грибы</span><span class="topping-price">250 ₸</span></div>
+          <div class="topping-item"><span>Сырный соус</span><span class="topping-price">200 ₸</span></div>
+          <div class="topping-item"><span>BBQ соус</span><span class="topping-price">200 ₸</span></div>
+          <div class="topping-item"><span>Кетчуп</span><span class="topping-price">200 ₸</span></div>
+        </div>
+      </div>
+
+      <!-- ПАНКЕЙКИ -->
+      <div id="pancakes">
+        <div class="section-title">🥞 ПАНКЕЙКИ</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Панкейки Классические</div>
+              <div class="product-desc">Воздушные панкейки, клубника, бельгийский шоколад</div>
+              <div class="product-bottom">
+                <div class="product-price">2 800 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Панкейки%20Классические" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Панкейки Банан и Клубника</div>
+              <div class="product-desc">Панкейки с бананом и клубникой, бельгийский шоколад</div>
+              <div class="product-bottom">
+                <div class="product-price">2 800 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Панкейки%20Банан%20и%20Клубника" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Панкейки Шоколадные</div>
+              <div class="product-desc">Шоколадные панкейки, клубника, банан, бельгийский шоколад</div>
+              <div class="product-bottom">
+                <div class="product-price">2 800 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Панкейки%20Шоколадные" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Мини панкейки с сыром и сосисками</div>
+              <div class="product-bottom">
+                <div class="product-price">3 000 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Мини%20панкейки%20с%20сыром%20и%20сосисками" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Мини пончики с клубникой и бананом</div>
+              <div class="product-desc">В бельгийском шоколаде</div>
+              <div class="product-bottom">
+                <div class="product-price">2 800 ₸</div>
+                <a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Мини%20пончики" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- НАПИТКИ -->
+      <div id="drinks">
+        <div class="section-title">🥤 НАПИТКИ</div>
+        
+        <div class="sub-section-title">☕ КОФЕ (0,3 л)</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Капучино</div>
+              <div class="product-bottom"><div class="product-price">1 090 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Капучино" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Американо</div>
+              <div class="product-bottom"><div class="product-price">890 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Американо" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Латте</div>
+              <div class="product-bottom"><div class="product-price">1 090 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Латте" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Флэт Уайт</div>
+              <div class="product-bottom"><div class="product-price">990 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Флэт%20Уайт" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Эспрессо</div>
+              <div class="product-bottom"><div class="product-price">790 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Эспрессо" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section-title">🍩 СИРОПЫ К КОФЕ (150 ₸)</div>
+        <div class="toppings-grid" style="margin-bottom: 15px;">
+          <div class="topping-item">Карамель</div>
+          <div class="topping-item">Лесной орех</div>
+          <div class="topping-item">Фисташка</div>
+          <div class="topping-item">Ваниль</div>
+          <div class="topping-item">Шоколад</div>
+        </div>
+
+        <div class="sub-section-title">🍵 ЧАЙ</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Черный чай / Зеленый чай</div>
+              <div class="product-bottom"><div class="product-price">450 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Чай" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section-title">🍋 ЛИМОНАДЫ (0,4 л)</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Киви-Лайм / Манго-Маракуйя / Ягодный / Мохито / Мохито Гранат</div>
+              <div class="product-bottom"><div class="product-price">990 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Лимонад" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section-title">🥛 МОЛОЧНЫЕ КОКТЕЙЛИ (0,3 л)</div>
+        <div class="products-list">
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Ванильный / Шоколадный / Клубничный</div>
+              <div class="product-bottom"><div class="product-price">990 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Молочный%20коктейль" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-info">
+              <div class="product-title">Какао</div>
+              <div class="product-bottom"><div class="product-price">1 090 ₸</div><a href="https://wa.me/77001666606?text=Хочу%20заказать:%20Какао" target="_blank" class="order-btn">ЗАКАЗАТЬ 💬</a></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 🦀 ГДЕ НАС НАЙТИ (КОНТАКТЫ) -->
+      <div id="contacts">
+        <div class="section-title">📍 ГДЕ НАС НАЙТИ</div>
+        
+        <div class="contacts-card">
+          <div class="contacts-item">
+            <div class="contacts-icon">📍</div>
+            <div class="contacts-text">
+              <span class="contacts-label">Адрес</span>
+              <span class="contacts-val">г. Тараз, ул. Ташкентская, 167</span>
+            </div>
+          </div>
+
+          <div class="contacts-item">
+            <div class="contacts-icon">⏰</div>
+            <div class="contacts-text">
+              <span class="contacts-label">График работы</span>
+              <span class="contacts-val">Ежедневно: 10:00 – 00:00</span>
+            </div>
+          </div>
+
+          <div class="contacts-item">
+            <div class="contacts-icon">📞</div>
+            <div class="contacts-text">
+              <span class="contacts-label">Телефон / WhatsApp</span>
+              <span class="contacts-val">+7 (700) 166-66-06</span>
+            </div>
+          </div>
+
+          <div class="contacts-buttons">
+            <a href="https://2gis.kz/taraz/firm/70000001057005864?m=71.372881%2C42.881113%2F16.02" target="_blank" class="contact-btn btn-2gis">
+               Открыть в 2ГИС
+            </a>
+            <a href="https://www.instagram.com/krasty_krabs_taraz/?hl=en" target="_blank" class="contact-btn btn-insta">
+               @krasty_krabs_taraz
+            </a>
+            <a href="https://wa.me/77001666606?text=Здравствуйте!%20Хочу%20сделать%20заказ" target="_blank" class="contact-btn btn-wa">
+              💬 Написать в WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        © Krasty Krabs Taraz. Все права защищены 🦀
+      </div>
+
+    </section>
+
+  </div>
+
+</body>
+</html>
