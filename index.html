@@ -19,32 +19,25 @@
       background-color: #0d1e1f;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       min-height: 100vh;
-      padding: 20px;
     }
 
-    /* Мобильный контейнер */
-    .mobile-frame {
-      width: 390px;
-      height: 844px;
-      position: relative;
-      overflow-y: auto;
-      overflow-x: hidden;
-      border-radius: 40px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    /* Адаптивный основной контейнер */
+    .app-container {
+      width: 100%;
+      max-width: 480px; /* Ограничение ширины для больших экранов ПК */
       background-color: #FFF8E7;
-    }
-
-    .mobile-frame::-webkit-scrollbar {
-      width: 0px;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
     }
 
     /* =========================================================
-       🦀 ЭКРАН 1: HERO (ТЁМНО-БИРЮЗОВЫЙ)
+       🦀 ЭКРАН 1: HERO
        ========================================================= */
     .hero-screen {
-      min-height: 844px;
+      min-height: 100vh;
       background-color: #17383a;
       background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
       background-size: 8px 8px;
@@ -53,6 +46,7 @@
       justify-content: space-between;
       padding: 24px 20px 30px 20px;
       position: relative;
+      overflow: hidden;
     }
 
     .header {
@@ -95,7 +89,7 @@
     .title {
       color: #FFF8E7;
       font-weight: 900;
-      font-size: 34px;
+      font-size: clamp(28px, 8vw, 36px); /* Адаптивный размер шрифта */
       line-height: 1.05;
       text-transform: uppercase;
       margin-bottom: 12px;
@@ -130,7 +124,7 @@
     }
 
     .tags {
-      margin-top: 10px;
+      margin-top: 12px;
       color: #7a9e9f;
       font-size: 12px;
       font-weight: 700;
@@ -139,7 +133,7 @@
 
     .hero-visual {
       position: relative;
-      height: 360px;
+      height: 320px;
       width: 100%;
       display: flex;
       justify-content: center;
@@ -148,34 +142,34 @@
 
     .bg-circle {
       position: absolute;
-      width: 260px;
-      height: 260px;
+      width: 240px;
+      height: 240px;
       background-color: #FFF8E7;
       border-radius: 50%;
-      bottom: 20px;
+      bottom: 10px;
     }
 
     .burger-img {
       position: absolute;
-      width: 250px;
+      width: 230px;
       z-index: 3;
-      bottom: 35px;
+      bottom: 25px;
       filter: drop-shadow(0 15px 15px rgba(0,0,0,0.4));
       transform: rotate(2deg);
     }
 
     .krabs-img {
       position: absolute;
-      width: 80px;
-      left: 10px;
-      bottom: 50px;
+      width: 75px;
+      left: 15px;
+      bottom: 40px;
       z-index: 4;
     }
 
     .sticker {
       position: absolute;
       right: 15px;
-      bottom: 45px;
+      bottom: 35px;
       background-color: #FFD54F;
       color: #17383a;
       font-weight: 900;
@@ -188,11 +182,11 @@
       box-shadow: 2px 3px 0px rgba(0,0,0,0.3);
     }
 
-    .sparkle-1 { position: absolute; top: 40px; right: 35px; color: #FFD54F; font-size: 24px; }
-    .sparkle-2 { position: absolute; bottom: 120px; left: 35px; color: #FFD54F; font-size: 18px; }
+    .sparkle-1 { position: absolute; top: 20px; right: 35px; color: #FFD54F; font-size: 24px; }
+    .sparkle-2 { position: absolute; bottom: 100px; left: 25px; color: #FFD54F; font-size: 18px; }
 
     /* =========================================================
-       🦀 ЭКРАН 2: МЕНЮ (СВЕТЛО-КРЕМОВЫЙ)
+       🦀 ЭКРАН 2: МЕНЮ
        ========================================================= */
     .menu-screen {
       background-color: #FFF8E7;
@@ -273,7 +267,7 @@
       font-size: 15px;
       font-weight: 900;
       color: #E53935;
-      margin-top: 15px;
+      margin-top: 20px;
       margin-bottom: 10px;
       text-transform: uppercase;
     }
@@ -332,11 +326,12 @@
       font-weight: 900;
       font-size: 10px;
       text-decoration: none;
-      padding: 7px 10px;
+      padding: 8px 12px;
       border-radius: 8px;
       border: 1.5px solid #17383a;
       box-shadow: 2px 2px 0px #17383a;
       text-transform: uppercase;
+      display: inline-block;
     }
 
     .order-btn:active {
@@ -369,14 +364,14 @@
     .topping-price { color: #E53935; }
 
     /* =========================================================
-       🦀 СЕКЦИЯ: ГДЕ НАС НАЙТИ (КОНТАКТЫ)
+       🦀 КОНТАКТЫ
        ========================================================= */
     .contacts-card {
       background-color: #FFFFFF;
       border: 3px solid #17383a;
       border-radius: 20px;
       padding: 20px;
-      margin-top: 40px;
+      margin-top: 30px;
       box-shadow: 5px 5px 0px #17383a;
     }
 
@@ -387,9 +382,7 @@
       margin-bottom: 16px;
     }
 
-    .contacts-item:last-child {
-      margin-bottom: 0;
-    }
+    .contacts-item:last-child { margin-bottom: 0; }
 
     .contacts-icon {
       font-size: 20px;
@@ -452,20 +445,12 @@
       box-shadow: 1px 1px 0px #17383a;
     }
 
-    .btn-2gis {
-      background-color: #8BC34A;
-      color: #17383a;
-    }
-
+    .btn-2gis { background-color: #8BC34A; color: #17383a; }
     .btn-insta {
       background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
       color: #FFFFFF;
     }
-
-    .btn-wa {
-      background-color: #25D366;
-      color: #FFFFFF;
-    }
+    .btn-wa { background-color: #25D366; color: #FFFFFF; }
 
     .footer-copy {
       text-align: center;
@@ -478,7 +463,7 @@
 </head>
 <body>
 
-  <div class="mobile-frame">
+  <div class="app-container">
     
     <!-- 🦀 HERO EKRAN -->
     <section class="hero-screen">
@@ -502,7 +487,7 @@
         <div class="sparkle-1">✨</div>
         <div class="sparkle-2">✦</div>
         <div class="bg-circle"></div>
-        <img class="krabs-img" src="f8ba865409be5340eae26f6028f87a56 (фон удален).png"Mr. Krabs">
+        <img class="krabs-img" src="f8ba865409be5340eae26f6028f87a56 (фон удален).png" alt="Mr. Krabs">
         <img class="burger-img" src="https://pngimg.com/uploads/burger_sandwich/burger_sandwich_PNG4135.png" alt="Krabby Patty">
         <div class="sticker">KRAB IT 🦀</div>
       </div>
@@ -868,7 +853,7 @@
             <div class="contacts-icon">⏰</div>
             <div class="contacts-text">
               <span class="contacts-label">График работы</span>
-              <span class="contacts-val">Ежедневно: 10:00 – 00:00</span>
+              <span class="contacts-val">Ежедневно: 12:00 – 00:00</span>
             </div>
           </div>
 
